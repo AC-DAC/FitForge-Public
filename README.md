@@ -99,12 +99,25 @@ Actions pinned to immutable commit SHAs. `permissions: contents: read` set at wo
 
 ---
 
+## Dependency Security
+
+Defined in `.github/workflows/security-audit.yml` — runs on every pull request, weekly (Monday cron), and on demand.
+
+- **Audit gate** — `scripts/audit-with-allowlist.js` runs `npm audit` and fails on any high/critical advisory not in its allowlist
+- **Allowlist** — only for advisories with no usable fix yet; each entry records why it's tolerable and a review-by date. Entries that stop appearing in the audit are flagged as stale so they get removed
+- **Fix before allowlist** — when a patched release exists, transitive dependencies are pinned via `overrides` in `package.json` rather than allowlisted
+- **Dependabot** — weekly npm and GitHub Actions updates; Expo/React Native packages are excluded and upgraded together with the Expo SDK
+
+Kept separate from the release workflow on purpose: a newly published third-party advisory should flag a PR, not block a tagged release.
+
+---
+
 ## Project Structure
 
 ```
-├── .github/workflows/     # GitHub Actions CI/CD pipeline
+├── .github/workflows/     # GitHub Actions: release pipeline, security audit
 ├── assets/                # App icons, splash screen, sounds
-├── scripts/               # Build utilities (auto build number)
+├── scripts/               # Build number auto-increment, npm audit allowlist gate
 ├── src/
 │   ├── components/        # Shared UI components
 │   │   └── design-system/ # Button, Typography, FAB, DonutChart, etc.
