@@ -71,8 +71,8 @@ Thanks for supporting a hobby project! 😄
 | Framework | React Native (Expo) |
 | Build | EAS Build (cloud)^ |
 | Distribution | Google Play Store (Android only) |
-| CI/CD | GitHub Actions → EAS Build → Play Store internal track |
-| Pre-commit | Lefthook — gitleaks secret scanning, build number auto-increment |
+| CI/CD | GitHub Actions: PR checks (Jest + bundle check); tag → EAS Build → Play Store internal track |
+| Git hooks | Lefthook (shared baseline) — gitleaks secret scanning, private-terms check, secret-file block, build number auto-increment; full-history gitleaks scan before push |
 | Testing | Jest — unit tests for utility functions |
 | i18n | Custom i18n — en-AU, en-GB, en-US |
 | Design | Custom design system inspired by Material Design |
@@ -83,9 +83,9 @@ Thanks for supporting a hobby project! 😄
 
 ## CI/CD Pipeline
 
-Defined in `.github/workflows/android-release.yml`.
+**Pull requests** — `.github/workflows/ci.yml` runs on every PR (including Dependabot's) and push to `main`: Jest unit tests, then `expo export --platform android`, which bundles the app the way a release build does, so an update that breaks the bundle fails before release.
 
-Three-job chain on version tag push (`v*`):
+**Releases** — `.github/workflows/android-release.yml`. Three-job chain on version tag push (`v*`):
 
 ```
 test → build → submit
@@ -95,7 +95,7 @@ test → build → submit
 - **build** — EAS Build cloud build targeting production profile, produces `.aab` artifact
 - **submit** — submits to Play Store internal track via EAS Submit using Google Service Account (least-privilege permissions)
 
-Actions pinned to immutable commit SHAs. `permissions: contents: read` set at workflow level. Secret scanning via `gitleaks` on every commit via Lefthook pre-commit hook.
+Actions pinned to immutable commit SHAs. `permissions: contents: read` set at workflow level. Secret scanning via `gitleaks` on every commit (Lefthook pre-commit) and across the full history before every push; the hooks come from the shared [repo-baseline](https://github.com/AC-DAC/repo-baseline).
 
 ---
 
@@ -115,7 +115,7 @@ Kept separate from the release workflow on purpose: a newly published third-part
 ## Project Structure
 
 ```
-├── .github/workflows/     # GitHub Actions: release pipeline, security audit
+├── .github/workflows/     # GitHub Actions: PR checks, release pipeline, security audit
 ├── assets/                # App icons, splash screen, sounds
 ├── scripts/               # Build number auto-increment, npm audit allowlist gate
 ├── src/
