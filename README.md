@@ -95,7 +95,7 @@ test → build → submit
 - **build** — EAS Build cloud build targeting production profile, produces `.aab` artifact
 - **submit** — submits to Play Store internal track via EAS Submit using Google Service Account (least-privilege permissions)
 
-Actions pinned to immutable commit SHAs. `permissions: contents: read` set at workflow level. Secret scanning via `gitleaks` on every commit (Lefthook pre-commit) and across the full history before every push; the hooks come from the shared [repo-baseline](https://github.com/AC-DAC/repo-baseline).
+Actions pinned to immutable commit SHAs. `permissions: contents: read` set at workflow level. Secret scanning via `gitleaks` in CI on every push and PR, on every commit (Lefthook pre-commit) and across the full history before every push; the hooks come from the shared [repo-baseline](https://github.com/AC-DAC/repo-baseline).
 
 ---
 
