@@ -156,7 +156,7 @@ Jest unit tests located in `src/utils/__tests__/`.
 | Android build | ✅ Stable |
 | Play Store | 🟡 Closed testing |
 | iOS | Tested and working — not released (Apple Developer Program fee not justified for a hobby app) |
-| Play Store compliance | ✅ Current requirements met · ✅ February 2027 code-optimisation rule: R8 on, Play rates DEX optimisation "High" (bundle 19, 12 Dec 2026) · 🟡 P90 memory not yet measured — see [PLAY_STORE_COMPLIANCE.md](assets/PLAY_STORE_COMPLIANCE.md) |
+| Play Store compliance | ✅ Current requirements met · 🟡 February 2027 code-optimisation rule: R8 on since bundle 19 (12 Dec 2026); Play rates DEX optimisation "High" and obfuscation 93%, but optimisation and shrinking are not reported yet, so not confirmed; the Expo SDK upgrade (AGP 9) is planned for early February 2027 · 🟡 P90 memory not yet measured — see [PLAY_STORE_COMPLIANCE.md](assets/PLAY_STORE_COMPLIANCE.md) |
 
 ---
 
