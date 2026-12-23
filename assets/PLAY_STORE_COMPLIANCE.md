@@ -36,7 +36,7 @@ Google requires at least 25% optimisation, obfuscation and shrinking for apps wi
 |------|--------|
 | Checked | 6 November 2026, bundle 18 (uploaded 28 June 2026) |
 | DEX size | 50.08 MB across 5 files — above the 10 MB floor |
-| R8 | Off. Bundle metadata shows D8 only, with no mapping file. The Expo 54 template defaults `android.enableMinifyInReleaseBuilds` to false |
+| R8 | Off in bundle 18 (on since bundle 19, below). Bundle metadata shows D8 only, with no mapping file. The Expo 54 template defaults `android.enableMinifyInReleaseBuilds` to false |
 | Status | Bundle 18 not compliant. **Bundle 19 (R8): DEX optimisation "High"** (12 December 2026). P90 memory not yet measured |
 | Restricted permissions | None from the 29 October 2026 policy announcement. Bundle 18 declares 35 permissions; target SDK 36 |
 
@@ -46,7 +46,7 @@ Google requires at least 25% optimisation, obfuscation and shrinking for apps wi
 3. Build a release and test on a device: Reanimated, camera, notifications, audio.
 4. Upload to internal testing and read the optimisation percentages in Play Console.
 
-**R8 enabled — 12 December 2026 (branch `feat/r8-minify`):** `expo-build-properties` ~1.0.10 with `enableMinifyInReleaseBuilds` and `enableShrinkResourcesInReleaseBuilds` (option names from the installed plugin's types). **Device test, S20 FE (SM-G780G), 12 December 2026, local preview APK:** DEX 50.08 MB (bundle 18) → 15.13 MB in 3 files (−70%; APK vs bundle, so approximate; Play Console gives the official figure). Launch and onboarding, workout and animations, QR import (FF2 code), notifications and audio all pass. Fixes found on the way:
+**R8 enabled — 12 December 2026 (PR #47):** `expo-build-properties` ~1.0.10 with `enableMinifyInReleaseBuilds` and `enableShrinkResourcesInReleaseBuilds` (option names from the installed plugin's types). **Device test, S20 FE (SM-G780G), 12 December 2026, local preview APK:** DEX 50.08 MB (bundle 18) → 15.13 MB in 3 files (−70%; APK vs bundle, so approximate; Play Console gives the official figure). Launch and onboarding, workout and animations, QR import (FF2 code), notifications and audio all pass. Fixes found on the way:
 - R8 failed the build on missing classes: `expo-notifications` 55 and `expo-asset` 56 were SDK 55/56 packages on SDK 54. Aligned with `npx expo install` (0.32.17, 12.0.14; `babel-preset-expo` 54).
 - Scheduling failed at runtime with `NotSerializableException: org.json.JSONObject`: R8 removed the Serializable hooks expo-notifications uses. Keep rule added in `extraProguardRules`.
 - After the alignment, reminders posted to Expo's fallback channel: 0.32 reads `channelId` from the trigger. Set in trigger and content.

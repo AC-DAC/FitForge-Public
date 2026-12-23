@@ -77,7 +77,7 @@ Thanks for supporting a hobby project! 😄
 | i18n | Custom i18n — en-AU, en-GB, en-US |
 | Design | Custom design system inspired by Material Design |
 
-^FitForge started with iOS in mind. Once the Apple Developer Program cost ruled out iOS distribution, I dropped to Android-only and EAS became the obvious choice — purpose-built for Expo, handles Play Store submission, no local toolchain to maintain.
+^FitForge started with iOS in mind. Once the Apple Developer Program cost ruled out iOS distribution, I dropped to Android-only and EAS became the obvious choice — purpose-built for Expo, handles Play Store submission. Builds started in its cloud and moved to the Mac in December 2026: faster, and no build quota spent.
 
 ---
 
@@ -85,7 +85,7 @@ Thanks for supporting a hobby project! 😄
 
 **Pull requests** — `.github/workflows/ci.yml` runs on every PR (including Dependabot's) and push to `main`: Jest unit tests, then `expo export --platform android`, which bundles the app the way a release build does, so an update that breaks the bundle fails before release.
 
-**Releases** — `.github/workflows/android-release.yml`. Three-job chain on version tag push (`v*`):
+**Releases** — `.github/workflows/android-release.yml`. The fallback route; releases are normally built locally and uploaded by hand. Three-job chain on version tag push (`v*`):
 
 ```
 test → build → submit
