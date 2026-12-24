@@ -34,28 +34,23 @@ Google requires at least 25% optimisation, obfuscation and shrinking for apps wi
 
 | Item | Detail |
 |------|--------|
-| Checked | 6 November 2026, bundle 18 (uploaded 28 June 2026) |
-| DEX size | 50.08 MB across 5 files — above the 10 MB floor |
-| R8 | Off in bundle 18 (on since bundle 19, below). Bundle metadata shows D8 only, with no mapping file. The Expo 54 template defaults `android.enableMinifyInReleaseBuilds` to false |
-| Status | Bundle 18 not compliant. **Bundle 19 (R8): DEX optimisation "High"** (12 December 2026). P90 memory not yet measured |
-| Restricted permissions | None from the 29 October 2026 policy announcement. Bundle 18 declares 35 permissions; target SDK 36 |
+| Status | **R8 on since bundle 19; not yet confirmed as met.** Play rates DEX optimisation "High" and obfuscation 93%, but shows "-" for optimisation and shrinking |
+| Current bundle | 19, built locally, internal testing, released 12 December 2026 22:01 |
+| DEX size | 15.1 MB uncompressed (bundle 18: 50.08 MB) — still above the 10 MB floor, so the rule applies |
+| Install size | 31.1 MB for new installs (−12.3 MB vs bundle 18), download 17 s (−7 s) |
+| Permissions | 34 (bundle 18: 35); none restricted by the 29 October 2026 policy announcement. Target SDK 36 |
+| Devices | 3 required features (was 4): 4 tablets newly supported, none lost. Supports 16 KB memory pages |
+| P90 memory | Not measured: no vitals data on 12 December 2026 (internal testing, no installs) |
+| Next | Expo SDK upgrade (brings AGP 9), early February 2027, before enforcement starts |
 
-**Fix plan:**
-1. Add `expo-build-properties` and enable minification in `app.config.js` (confirm the option name against the Expo 54 docs).
-2. Add keep rules if any library breaks.
-3. Build a release and test on a device: Reanimated, camera, notifications, audio.
-4. Upload to internal testing and read the optimisation percentages in Play Console.
+**Reading (inferred):** the "High" rating and 93% obfuscation suggest the rule is met. The blank figures look like reporting the current Android Gradle Plugin (8.x, tied to Expo SDK 54) doesn't provide: Play's R8 configuration row says "Upgrade to AGP version 9.0 to get the best performance". To confirm: the "?" help on those rows, or bundle 18's page for comparison.
 
-**R8 enabled — 12 December 2026 (PR #47):** `expo-build-properties` ~1.0.10 with `enableMinifyInReleaseBuilds` and `enableShrinkResourcesInReleaseBuilds` (option names from the installed plugin's types). **Device test, S20 FE (SM-G780G), 12 December 2026, local preview APK:** DEX 50.08 MB (bundle 18) → 15.13 MB in 3 files (−70%; APK vs bundle, so approximate; Play Console gives the official figure). Launch and onboarding, workout and animations, QR import (FF2 code), notifications and audio all pass. Fixes found on the way:
+### Record: R8 enabled, 12 December 2026 (PR #47)
+
+Bundle 18 (uploaded 28 June 2026, checked 6 November 2026) was not compliant: R8 off, because the Expo 54 template defaults `android.enableMinifyInReleaseBuilds` to false.
+
+Enabled through `expo-build-properties` with `enableMinifyInReleaseBuilds` and `enableShrinkResourcesInReleaseBuilds`. Tested on an S20 FE (SM-G780G) with a local preview APK: launch and onboarding, workout and animations, QR import (FF2 code), notifications and audio all pass. Fixes found on the way:
+
 - R8 failed the build on missing classes: `expo-notifications` 55 and `expo-asset` 56 were SDK 55/56 packages on SDK 54. Aligned with `npx expo install` (0.32.17, 12.0.14; `babel-preset-expo` 54).
 - Scheduling failed at runtime with `NotSerializableException: org.json.JSONObject`: R8 removed the Serializable hooks expo-notifications uses. Keep rule added in `extraProguardRules`.
 - After the alignment, reminders posted to Expo's fallback channel: 0.32 reads `channelId` from the trigger. Set in trigger and content.
-
-**Play Console, bundle 19 (built locally, internal testing, released 12 December 2026 22:01):** DEX code optimisation **High**; obfuscation 93%; optimisation and shrinking percentages "-" (not reported); R8 configuration "-" with "Upgrade to AGP version 9.0 to get the best performance"; total uncompressed DEX 15.1 MB. Size for new installs 31.1 MB (−12.3 MB vs bundle 18), download 17 s (−7 s). 34 permissions (bundle 18: 35), 3 required features (was 4; 4 tablets newly supported, none lost). Memory page size: supports 16 KB.
-
-Reading (inferred): the "High" rating and 93% obfuscation suggest the rule is met; the blank optimisation and shrinking figures look like reporting the current Android Gradle Plugin (8.x, tied to Expo SDK 54) doesn't provide, not a failure. To confirm: the "?" help on those rows, or bundle 18's page for comparison. AGP 9 comes with an Expo SDK upgrade, not separately.
-
-P90 memory: no vitals data yet (internal testing, no installs).
-
-Known before the change (`expo-doctor`, 12 December 2026): `expo-notifications` 55.x on SDK 54 (expected ~0.32), `babel-preset-expo` 13 (expected ~54), duplicate `expo-asset`/`expo-constants`, `yarn` as a dependency. If notifications fail in testing, check this mismatch before adding R8 keep rules.
-
