@@ -73,7 +73,7 @@ Thanks for supporting a hobby project! 😄
 | Distribution | Google Play Store (Android only) |
 | CI/CD | GitHub Actions: PR checks (Jest + bundle check). Releases are built locally and uploaded to the internal track by hand; the tag → EAS cloud build → internal track workflow is kept as a fallback |
 | Git hooks | Lefthook (shared baseline) — gitleaks secret scanning, private-terms check, secret-file block, build number auto-increment; full-history gitleaks scan before push |
-| Testing | Jest — unit tests for utility functions |
+| Testing | Jest — unit tests for reminder scheduling and unit conversion |
 | i18n | Custom i18n — en-AU, en-GB, en-US |
 | Design | Custom design system inspired by Material Design |
 
@@ -146,7 +146,7 @@ Kept separate from the release workflow on purpose: a newly published third-part
 npm test
 ```
 
-Jest unit tests located in `src/utils/__tests__/`.
+Jest unit tests in `src/utils/__tests__/`: reminder scheduling and unit conversion.
 
 ---
 
