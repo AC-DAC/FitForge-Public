@@ -36,7 +36,7 @@ Thanks for supporting a hobby project! 😄
 **Workout Management**
 - Create custom workout programs with exercises, sets, reps, weight, and rest timers
 - Organise workouts into folders
-- Archive, restore, and version past workouts — never lose a program again
+- Every edit keeps the version before it (the last 20), to look up and restore
 - Pre-made workouts included for quick starts
 
 **Active Session**
@@ -61,6 +61,7 @@ Thanks for supporting a hobby project! 😄
 - No ads
 - No account or sign-in required
 - All data stored locally on device
+- Back up to a file and restore it on another phone, note photos included
 
 ---
 
@@ -73,7 +74,7 @@ Thanks for supporting a hobby project! 😄
 | Distribution | Google Play Store (Android only) |
 | CI/CD | GitHub Actions: PR checks (Jest + bundle check). Releases are built locally and uploaded to the internal track by hand; the tag → EAS cloud build → internal track workflow is kept as a fallback |
 | Git hooks | Lefthook (shared baseline) — gitleaks secret scanning, private-terms check, secret-file block, build number auto-increment; full-history gitleaks scan before push |
-| Testing | Jest — unit tests for reminder scheduling and unit conversion |
+| Testing | Jest — unit tests for storage, workout data, share codes, dates, note photos, reminders and unit conversion |
 | i18n | Custom i18n — en-AU, en-GB, en-US |
 | Design | Custom design system inspired by Material Design |
 
