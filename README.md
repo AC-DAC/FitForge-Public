@@ -146,7 +146,7 @@ Kept separate from the release workflow on purpose: a newly published third-part
 npm test
 ```
 
-Jest unit tests in `src/utils/__tests__/`: reminder scheduling and unit conversion.
+Jest unit tests in `src/utils/__tests__/`: storage, workout data, share codes, dates, note photos, reminder scheduling and unit conversion.
 
 ---
 
