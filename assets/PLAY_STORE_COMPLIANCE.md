@@ -35,7 +35,7 @@ Google requires at least 25% optimisation, obfuscation and shrinking for apps wi
 | Item | Detail |
 |------|--------|
 | Status | **R8 on since bundle 19; not yet confirmed as met.** Play rates DEX optimisation "High" and obfuscation 93%, but shows "-" for optimisation and shrinking |
-| Current bundle | 19, built locally, internal testing, released 12 December 2026 22:01 |
+| Current bundle | 20, built locally, closed testing since 30 December 2026. The figures below are bundle 19's (12 December 2026) |
 | DEX size | 15.1 MB uncompressed (bundle 18: 50.08 MB) — still above the 10 MB floor, so the rule applies |
 | Install size | 31.1 MB for new installs (−12.3 MB vs bundle 18), download 17 s (−7 s) |
 | Permissions | 34 (bundle 18: 35); none restricted by the 29 October 2026 policy announcement. Target SDK 36 |

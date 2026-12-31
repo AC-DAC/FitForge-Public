@@ -40,7 +40,7 @@ Thanks for supporting a hobby project! 😄
 - Pre-made workouts included for quick starts
 
 **Active Session**
-- Guided workout session mode — one exercise at a time, rep counter, set tracking
+- Guided workout session mode — one exercise at a time, set tracking
 - Timed exercise support with configurable break times
 - Skip exercise, quit session options
 
@@ -121,7 +121,7 @@ Kept separate from the release workflow on purpose: a newly published third-part
 ├── scripts/               # Build number auto-increment, npm audit allowlist gate
 ├── src/
 │   ├── components/        # Shared UI components
-│   │   └── design-system/ # Button, Typography, FAB, DonutChart, etc.
+│   │   └── design-system/ # Button, Typography, TimeField, DonutChart, etc.
 │   ├── constants/         # App constants, version
 │   ├── context/           # React context (ThemeContext)
 │   ├── hooks/             # Custom hooks
@@ -129,7 +129,7 @@ Kept separate from the release workflow on purpose: a newly published third-part
 │   ├── navigation/        # React Navigation root navigator
 │   ├── screens/           # App screens
 │   │   └── __tests__/     # Screen tests
-│   ├── theme/             # Colors, typography, spacing, elevation
+│   ├── theme/             # Colors, typography, spacing, shape
 │   └── utils/
 │       └── __tests__/     # Jest unit tests
 ├── App.js                 # Entry point
