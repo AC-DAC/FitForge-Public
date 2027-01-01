@@ -34,16 +34,16 @@ Google requires at least 25% optimisation, obfuscation and shrinking for apps wi
 
 | Item | Detail |
 |------|--------|
-| Status | **R8 on since bundle 19; not yet confirmed as met.** Play rates DEX optimisation "High" and obfuscation 93%, but shows "-" for optimisation and shrinking |
-| Current bundle | 20, built locally, closed testing since 30 December 2026. The figures below are bundle 19's (12 December 2026) |
+| Status | **Not met yet: code optimisation is off in bundles 19 to 21.** R8 shrinks and obfuscates, but doesn't optimise (see the reading below). Play rates DEX optimisation "High" and obfuscation 93%, and shows "-" for optimisation and shrinking |
+| Current bundle | 21, built locally, internal testing since 1 January 2027 (closed testing still has 20, since 30 December 2026). Bundle 21 shows the same ratings and 15.2 MB of DEX; the other figures below are bundle 19's (12 December 2026) |
 | DEX size | 15.1 MB uncompressed (bundle 18: 50.08 MB) — still above the 10 MB floor, so the rule applies |
 | Install size | 31.1 MB for new installs (−12.3 MB vs bundle 18), download 17 s (−7 s) |
 | Permissions | 34 (bundle 18: 35); none restricted by the 29 October 2026 policy announcement. Target SDK 36 |
 | Devices | 3 required features (was 4): 4 tablets newly supported, none lost. Supports 16 KB memory pages |
 | P90 memory | Not measured: no vitals data on 12 December 2026 (internal testing, no installs) |
-| Next | Expo SDK upgrade (brings AGP 9), early February 2027, before enforcement starts |
+| Next | Release the Expo SDK 58 upgrade (brings AGP 9 and turns optimisation on) before 15 February 2027, then check Play's figures. SDK 56 and 57 still use AGP 8.12 |
 
-**Reading (inferred):** the "High" rating and 93% obfuscation suggest the rule is met. The blank figures look like reporting the current Android Gradle Plugin (8.x, tied to Expo SDK 54) doesn't provide: Play's R8 configuration row says "Upgrade to AGP version 9.0 to get the best performance". To confirm: the "?" help on those rows, or bundle 18's page for comparison.
+**Reading (2 January 2027): bundle 21 doesn't meet the rule, and 19 and 20 came from the same template.** The R8 report inside bundle 21 (`r8.json`, in the bundle metadata) says `isOptimizationsEnabled: false` and 100% of the code not optimised; obfuscation and shrinking are both about 93%. The Expo 54 Android template uses `proguard-android.txt`, which switches optimisation off; SDK 58's uses `proguard-android-optimize.txt`. A test bundle on Expo SDK 58 (AGP 9.2.1) reports optimisation on, and about 80% for optimisation, obfuscation and shrinking, with 10.7 MB of DEX. Play's own figures for it are still to be seen after an upload. An earlier reading here ("suggest the rule is met") was wrong.
 
 ### Record: R8 enabled, 12 December 2026 (PR #47)
 
