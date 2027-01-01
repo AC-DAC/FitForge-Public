@@ -35,13 +35,13 @@ Google requires at least 25% optimisation, obfuscation and shrinking for apps wi
 | Item | Detail |
 |------|--------|
 | Status | **Met since bundle 23 (2 January 2027).** Play shows optimisation 80%, obfuscation 80% and shrinking 80%, DEX optimisation "High", and every R8 setting on. Bundle 21 didn't meet it, nor, most likely, did 19 and 20, built from the same template |
-| Current bundle | 23, built locally with Expo SDK 58, internal testing since 2 January 2027. Closed testing has 20 (since 30 December 2026), with 21 sent for review on 2 January 2027 |
+| Current bundle | 23, built locally with Expo SDK 58, internal testing since 2 January 2027, and sent to Google the same day for closed testing, which has 21 until the review is done |
 | DEX size | 10.7 MB uncompressed (bundle 21: 15.2 MB; bundle 18: 50.08 MB): still above the 10 MB floor, so the rule applies |
 | Install size | 31.3 MB for new installs (+155 KB vs bundle 21), 11.6 MB as an update, download 17 s |
 | Permissions | 34, as in bundle 21; the two storage ones now apply only up to Android 12L. Target SDK 36 |
 | Devices | 3 required features; no device gained or lost against bundle 21. Supports 16 KB memory pages |
 | P90 memory | Not measured: no vitals data on 12 December 2026 (internal testing, no installs) |
-| Next | Move bundle 23 to closed testing, and check P90 memory in Android vitals once there are installs |
+| Next | Confirm bundle 23 is live on closed testing, and check P90 memory in Android vitals once there are installs |
 
 **Why bundle 21 failed (2 January 2027).** The R8 report inside it (`r8.json`, in the bundle metadata) says `isOptimizationsEnabled: false` and 100% of the code not optimised, which Play showed only as "-". The Expo 54 Android template uses `proguard-android.txt`, which switches optimisation off; SDK 58's uses `proguard-android-optimize.txt`. SDK 56 and 57 still use AGP 8.12, so the upgrade went straight to 58 (AGP 9.2.1). An earlier reading here ("suggest the rule is met") was wrong: read the report in the bundle before reading anything into Play's blanks.
 
