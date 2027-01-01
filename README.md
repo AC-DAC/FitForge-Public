@@ -73,7 +73,7 @@ Thanks for supporting a hobby project! 😄
 | Build | EAS Build, local (`--local`) for test APKs and release AABs; the cloud tag pipeline is a fallback^ |
 | Distribution | Google Play Store (Android only) |
 | CI/CD | GitHub Actions: PR checks (Jest + bundle check). Releases are built locally and uploaded to the internal track by hand; the tag → EAS cloud build → internal track workflow is kept as a fallback |
-| Git hooks | Lefthook (shared baseline) — gitleaks secret scanning, private-terms check, secret-file block, build number auto-increment; full-history gitleaks scan before push |
+| Git hooks | Lefthook (shared baseline) — gitleaks secret scanning, private-terms check, secret-file block, build number auto-increment; ESLint; full-history gitleaks scan before push |
 | Testing | Jest — unit tests for the logic in `src/utils`, and screen tests for what gets stored |
 | i18n | Custom i18n — en-AU, en-GB, en-US |
 | Design | Custom design system inspired by Material Design |
@@ -84,7 +84,7 @@ Thanks for supporting a hobby project! 😄
 
 ## CI/CD Pipeline
 
-**Pull requests** — `.github/workflows/ci.yml` runs on every PR (including Dependabot's) and push to `main`: Jest unit tests, then `expo export --platform android`, which bundles the app the way a release build does, so an update that breaks the bundle fails before release.
+**Pull requests** — `.github/workflows/ci.yml` runs on every PR (including Dependabot's) and push to `main`: ESLint (real mistakes, controls TalkBack can't name, pop-ups Android's back button can't close), Jest unit tests, then `expo export --platform android`, which bundles the app the way a release build does, so an update that breaks the bundle fails before release.
 
 **Releases** — `.github/workflows/android-release.yml`. The fallback route; releases are normally built locally and uploaded by hand. Three-job chain on version tag push (`v*`):
 
