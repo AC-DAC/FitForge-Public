@@ -56,6 +56,7 @@ Thanks for supporting a hobby project! 😄
 
 **Reminders**
 - Configurable workout reminders with day-of-week and time selection
+- Says when Android may deliver them late, and opens the setting that fixes it
 
 **Privacy**
 - No ads
@@ -74,7 +75,7 @@ Thanks for supporting a hobby project! 😄
 | Distribution | Google Play Store (Android only) |
 | CI/CD | GitHub Actions: PR checks (Jest + bundle check). Releases are built locally and uploaded to the internal track by hand; the tag → EAS cloud build → internal track workflow is kept as a fallback |
 | Git hooks | Lefthook (shared baseline) — gitleaks secret scanning, private-terms check, secret-file block, build number auto-increment; ESLint; full-history gitleaks scan before push |
-| Testing | Jest — unit tests for the logic in `src/utils`, and screen tests for what gets stored |
+| Testing | Jest — unit tests for the logic in `src/utils`, screen tests for what gets stored, and one that opens the real navigation |
 | i18n | Custom i18n — en-AU, en-GB, en-US |
 | Design | Custom design system inspired by Material Design |
 
@@ -126,7 +127,7 @@ Kept separate from the release workflow on purpose: a newly published third-part
 │   ├── context/           # React context (ThemeContext)
 │   ├── hooks/             # Custom hooks
 │   ├── i18n/              # Internationalisation (en-AU, en-GB, en-US)
-│   ├── navigation/        # React Navigation root navigator
+│   ├── navigation/        # React Navigation root navigator, and its test
 │   ├── screens/           # App screens
 │   │   └── __tests__/     # Screen tests
 │   ├── theme/             # Colors, typography, spacing, shape
@@ -148,7 +149,7 @@ Kept separate from the release workflow on purpose: a newly published third-part
 npm test
 ```
 
-Jest unit tests in `src/utils/__tests__/`: storage, workout data, share codes, dates, note photos, translations, reminder scheduling and unit conversion. `src/screens/__tests__/` renders whole screens with the phone parts replaced.
+Jest unit tests in `src/utils/__tests__/`: storage, workout data, share codes, dates, note photos, translations, reminder scheduling and unit conversion. `src/screens/__tests__/` renders whole screens with the phone parts replaced, and `src/navigation/__tests__/` opens the real navigator.
 
 ---
 
