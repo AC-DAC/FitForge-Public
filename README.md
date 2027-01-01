@@ -159,7 +159,7 @@ Jest unit tests in `src/utils/__tests__/`: storage, workout data, share codes, d
 | Android build | ✅ Stable |
 | Play Store | 🟡 Closed testing |
 | iOS | Tested and working — not released (Apple Developer Program fee not justified for a hobby app) |
-| Play Store compliance | ✅ Current requirements met · 🟡 February 2027 code-optimisation rule: not met yet, fixed by the Expo SDK 58 upgrade · 🟡 P90 memory not yet measured — see [PLAY_STORE_COMPLIANCE.md](assets/PLAY_STORE_COMPLIANCE.md) |
+| Play Store compliance | ✅ Current requirements met · ✅ February 2027 code-optimisation rule met: 80%, 25% needed · 🟡 P90 memory not yet measured — see [PLAY_STORE_COMPLIANCE.md](assets/PLAY_STORE_COMPLIANCE.md) |
 
 ---
 
